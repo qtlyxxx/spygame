@@ -1,0 +1,16 @@
+
+version: '3.8'
+
+services:
+  spy-game:
+    build:
+      context: .
+      args:
+        # 将环境变量传给构建过程
+        - API_KEY=${API_KEY}
+    container_name: spy-game-pwa
+    ports:
+      - "8080:80" # 将容器的 80 端口映射到主机的 8080 端口
+    environment:
+      - API_KEY=${API_KEY}
+    restart: always
